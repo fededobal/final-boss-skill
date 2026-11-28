@@ -1,5 +1,5 @@
 # Final Boss
-##_El jefe de los finales_, sí
+## _El jefe de los finales_, sí
 
 Plugin de [Claude Code](https://claude.com/claude-code) para preparar finales universitarios. Su skill `guia-final`
 arma una **guía de estudio en PDF** (LaTeX, pensada para imprimir en blanco y negro, doble faz y anillada) a partir
