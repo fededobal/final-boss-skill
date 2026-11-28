@@ -1,0 +1,60 @@
+\chapter{Modelado: la matriz y las trampas}
+
+\section{¿Qué existe en cada modelo?}
+La mayoría de las preguntas trampa de modelado se resuelven con esta tabla.
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.18}
+\begin{tabularx}{\textwidth}{@{}X >{\centering\arraybackslash}p{2.2cm} >{\centering\arraybackslash}p{2.9cm} >{\centering\arraybackslash}p{3.4cm}@{}}
+\toprule
+\textbf{Elemento} & \textbf{Conceptual} & \textbf{Lógico} & \textbf{Físico} \\
+\midrule
+Entidades y relaciones & \ok & \ok & \no\ (son tablas) \\
+Tablas, tuplas, dominios explícitos & \no & \no & \ok \\
+Cardinalidad de relaciones & \ok & \ok & \no\ (CF o tablas) \\
+Relaciones recursivas y ternarias & \ok & \ok & tablas con CF / CP compuestas \\
+Atributos en relaciones & \ok & \ok\ (solo simples) & columnas \\
+Atributos simples (obligatorios u opcionales) & \ok & \ok & \ok\ (\texttt{NULL} / \texttt{NOT NULL}) \\
+\gcell Atributos \textbf{polivalentes} & \gcell\ok & \gcell\no\ (1FN) & \gcell\no \\
+\gcell Atributos \textbf{compuestos} & \gcell\ok & \gcell\no & \gcell\no \\
+Atributos \textbf{derivados} & \ok\ (se detectan) & \ok\ si se decide & \ok\ si se dejaron \\
+\gcell \textbf{Jerarquías}, subconjuntos, coberturas & \gcell\ok & \gcell\no\ (se resuelven) & \gcell\no \\
+Relaciones ES\_UN (1:1 padre-hijo) & \no & \ok\ (solución 3) & tablas con la misma CP \\
+Ciclos de relaciones & \ok\ (se detectan) & \ok\ si se decide & — \\
+\gcell \textbf{Identificadores} (simples, compuestos) & \gcell\ok & \gcell\ok & \gcell\no\ (son claves) \\
+\gcell Identificadores \textbf{externos} & \gcell\ok & \gcell\ok\ (sin cambios) & \gcell\no\ (se eliminan primero) \\
+\gcell \textbf{CP, CC, CF, superclave} & \gcell\no & \gcell\no & \gcell\ok \\
+Integridad referencial & \no & \no & \ok \\
+Tipo de SGBD decidido & \no & \ok & \ok \\
+Producto (SGBD específico) decidido & \no & \no & \ok \\
+\bottomrule
+\end{tabularx}
+
+{\footnotesize \lib{207,243–247,259–262,283}. Las filas grises son las que más aparecen en las trampas.}
+\end{center}
+
+\section{Las trampas de modelado que se repiten}
+\begin{enumerate}[itemsep=2pt]
+  \item Jerarquías, coberturas, compuestos o polivalentes “\textbf{en el modelo lógico}” $\Rightarrow$ ya no existen.
+  \item “\textbf{Entidad} del modelo físico” o “\textbf{identificador} del físico” $\Rightarrow$ en el físico hay tablas y
+        claves: suele ser \emph{Ninguna}.
+  \item “\textbf{Clave primaria/candidata en el lógico}” $\Rightarrow$ las claves se eligen al construir el físico
+        \lib{261}.
+  \item Una relación del conceptual \textbf{siempre} tiene cardinalidad, \textbf{puede} tener atributos de cualquier
+        tipo, pero \textbf{no puede} tener identificador \lib{222}.
+  \item Subconjunto $\Rightarrow$ siempre (P,E) \lib{221}. Cobertura \textbf{parcial} $\Rightarrow$ no se puede eliminar al
+        padre \lib{247}. Sin parciales, las tres soluciones valen \lib{253}.
+  \item Derivados y ciclos: se \textbf{detectan} en el conceptual; en el lógico se \textbf{puede} sacarlos o
+        \textbf{puede no}: nunca es obligatorio \lib{232,243–244}.
+  \item Compuesto al lógico: \textbf{debe} cambiarse porque el relacional no tiene dominios de varios atributos; la causa
+        no es “listas dinámicas” (eso es polivalente) ni “herencia” (eso es jerarquía) \lib{243,246}.
+  \item Identificador compuesto o externo al lógico: \textbf{sin modificación}. Los externos se eliminan en el
+        \textbf{primer paso del físico} \lib{259}.
+  \item Una tabla tiene \textbf{una sola} CP; \textbf{puede} tener varias CC y cero o más CF \lib{261}.
+  \item Una CF \textbf{puede} ser opcional, \textbf{se repite}, \textbf{es} CP en la otra tabla y \textbf{puede} ser CP o
+        CC en la suya \lib{266–269}.
+  \item La IR es \textbf{deseable}, no obligatoria; casi no se define para la modificación porque la CP autoincremental
+        no se modifica \lib{262,270}.
+  \item El conceptual es \textbf{independiente} del tipo de SGBD y del producto \lib{206–207}.
+\end{enumerate}

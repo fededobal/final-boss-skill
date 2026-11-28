@@ -1,0 +1,78 @@
+\chapter{Normalización y transacciones: lo mínimo}
+
+No hace falta estudiar estos temas a fondo. Alcanza con esta página para no errar las preguntas que se repiten y para
+saber cuándo dejar una consigna en blanco.
+
+\section{Normalización en una tabla}
+\begin{center}
+\small
+\begin{tabularx}{\textwidth}{@{}l X@{}}
+\toprule
+\textbf{1FN} & todos los atributos \textbf{monovalentes} (se resuelve en el lógico: todo el físico ya está en 1FN) \lib{282–283} \\
+\textbf{2FN} & 1FN + sin DF \textbf{parciales}: parte de la clave $\df$ no clave (solo con clave compuesta) \lib{278–283} \\
+\textbf{3FN} & 2FN + sin DF \textbf{transitivas}: no clave $\df$ no clave \lib{279,284} \\
+\textbf{FNBC} & 3FN + todo determinante es CC (sin: no clave $\df$ parte de clave) \lib{280,287} \\
+\textbf{4FN} & FNBC + solo dependencias multivaluadas \textbf{triviales} \lib{292} \\
+\textbf{5FN} & 4FN + sin dependencias de combinación \teo{4\_2}{32} \\
+\bottomrule
+\end{tabularx}
+\end{center}
+Son \textbf{acumulativas}: estar en 3FN implica 2FN y 1FN; estar en 1FN \textbf{no dice nada} de las siguientes
+\lib{281}. Normalizar es \textbf{eliminar redundancia} para evitar anomalías de inserción, borrado y modificación
+\lib{274}. Una DM \textbf{puede} generar repetición (si no es trivial), no siempre \lib{290}.
+
+\section{Transacciones en una tabla}
+\begin{center}
+\small
+\begin{tabularx}{\textwidth}{@{}l X@{}}
+\toprule
+\textbf{ACID} & Atomicidad (todo o nada; SGBD) · Consistencia (la asegura quien programa) · Aislamiento (como si fuera
+única; en monousuario se cumple por definición) · Durabilidad (lo terminado no se retrotrae) \lib{376–383} \\
+\textbf{Estados} & activa $\to$ parcialmente cometida $\to$ cometida; activa o parcialmente cometida $\to$ fallada $\to$
+abortada. Nunca parcialmente cometida $\to$ abortada directo, ni vuelta a activa \lib{380–381} \\
+\textbf{Bitácora} & se graba \textbf{siempre}, antes que la BD. \textbf{Diferida}: \texttt{<T, dato, valor nuevo>},
+solo REHACER. \textbf{Inmediata}: \texttt{<T, dato, valor viejo, valor nuevo>}, REHACER y DESHACER \lib{388–395} \\
+\textbf{Idempotencia} & reejecutar $n$ veces una transacción da siempre el mismo resultado \lib{392} \\
+\textbf{Checkpoint} & es de la bitácora (no de la doble paginación). Monousuario: sin transacciones activas;
+concurrente: \texttt{<checkpoint (L)>} con la lista de activas \lib{396,420} \\
+\textbf{Bloqueos} & compartido (leer) + compartido: no espera. Cualquier par con exclusivo: \textbf{espera} \lib{413} \\
+\textbf{Aislamiento} & se implementa con bloqueos o con hora de entrada; bitácora y doble paginación son para la
+atomicidad \lib{386,412} \\
+\textbf{Deadlock} & preferible a la inconsistencia \lib{416}. Deadlock e inanición solo existen con concurrencia \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\section{Preguntas regalo}
+Se repiten casi idénticas en los finales. Si aparece una de estas, contestala; si aparece otra de estos temas y no la
+sabés, dejala en blanco.
+
+{\small
+\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{@{}p{8.3cm} p{\dimexpr\textwidth-8.3cm-2\tabcolsep\relax}@{}}
+\toprule
+\textbf{Si preguntan…} & \textbf{Respondé} \\
+\midrule
+\endhead
+Una tabla o esquema en \textbf{1FN}: ¿está en 2FN, 3FN, 4FN? ¿no tiene parciales, transitivas, DM?
+\fin{sep-2025 \#3} \fin{jun-2024 \#2} & \textbf{Ninguna} \\
+Un modelo en \textbf{FNBC}: necesariamente en 1FN y 2FN / en 3FN / puede estar en 4FN / puede no estarlo
+\fin{mar-2017 \#10} & \textbf{Todas} \\
+Un esquema físico \textbf{sin dependencias parciales} está en… \fin{s/f B \#4} & \textbf{1FN y 2FN} (algunas) \\
+¿Qué es la normalización? \fin{s/f A \#6} & eliminar redundancia para evitar inconsistencias \\
+Entrada de bitácora \texttt{<T1, dato, valor nuevo>} \fin{jun-2025 \#2} \fin{ago-2025 \#9} & \textbf{modificación diferida} \\
+Entrada \texttt{<T1, dato, valor anterior, valor nuevo>} \fin{mar-2023 \#9} & modificación \textbf{inmediata} \dudosa \\
+Transición de estados \textbf{incorrecta} \fin{jun-2024 \#3} & activa $\to$ parcialmente cometida $\to$ \textbf{abortada} \\
+Transacción en \textbf{parcialmente cometida}: vuelve a activa / debe cometer / debe fallar \fin{feb-2020 \#4} & \textbf{Ninguna} \\
+Transacción \textbf{fallada}: puede volver a activa / puede llegar a abortada / puede llegar a cometida \fin{mar-2020 \#9} & \textbf{Ninguna}: \textbf{debe} abortarse, así que “puede” es falsa \\
+T1 \textbf{exclusivo} D1 y T2 \textbf{exclusivo} D2 \fin{ago-2025 \#3} \fin{jul-2023 \#10} & “T1 debe esperar si quiere leer D2” y “T2 debe esperar si quiere leer D1” $\Rightarrow$ \textbf{más de una} \\
+T1 \textbf{exclusivo} D1 y T2 \textbf{compartido} D2 \fin{jun-2025 \#1} \fin{abr-2024 \#1} & “T1 no espera para \textbf{leer} D2” y “T2 espera para leer D1” $\Rightarrow$ \textbf{más de una} \\
+Transacción en \textbf{inanición} en monousuario \fin{sep-2025 \#7} & \textbf{Ninguna} (no puede pasar) \\
+¿Deadlock o inconsistencia? \fin{mar-2020 \#10} & es preferible el \textbf{deadlock} \\
+Checkpoint: doble paginación / entre transacciones activas en monousuario \fin{feb-2020 \#5} & \textbf{Ninguna} \\
+Checkpoint en concurrente: solo con HDE / solo con dos fases / doble paginación / siempre sin activas \fin{s/f B \#9} & \textbf{Ninguna} \\
+Protocolo de bitácora en monousuario: se puede / se debe aplicar solo con errores; se puede / se debe aplicar sin errores \fin{jun-2024 \#8} & \textbf{se debe aplicar cuando no hay errores}: se registra siempre \lib{388} \\
+Para asegurar el \textbf{aislamiento} se puede usar… \fin{mar-2017 \#2} & \textbf{bloqueos / hora de entrada} \\
+Idempotencia \fin{s/f A \#5} & se puede ejecutar varias veces con el mismo resultado \dudosa \\
+\bottomrule
+\end{longtable}}

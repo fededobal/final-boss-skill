@@ -1,0 +1,174 @@
+% =====================================================================
+%  Preámbulo de las guías de estudio (skill guia-final).
+%  Antes de \input{preambulo}, definir en el archivo principal:
+%    \newcommand{\MateriaCorta}{OO2}  \newcommand{\MateriaLarga}{Orientación a Objetos 2}
+%  Las macros \lib, \teo y \fin son para citar: adaptá sus etiquetas a las fuentes de la materia.
+%  Pensado para imprimir en blanco y negro, doble faz y anillado.
+% =====================================================================
+\documentclass[10pt,a4paper,twoside,openany]{book}
+
+\usepackage[a4paper,top=17mm,bottom=19mm,inner=23mm,outer=14mm,
+            headsep=5mm,footskip=9mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Charter}
+\setsansfont{Avenir Next}[Scale=0.95]
+\setmonofont{Menlo}[Scale=0.82]
+\usepackage[spanish,es-noshorthands,es-tabla]{babel}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric,shapes.misc,arrows.meta,positioning,calc,fit,
+                backgrounds,patterns,decorations.pathreplacing,matrix,shadows}
+\usepackage[most]{tcolorbox}
+\usepackage{booktabs,tabularx,array,multirow,longtable}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{caption}
+\usepackage{amssymb}
+\usepackage{multicol}
+\usepackage[hidelinks,unicode]{hyperref}
+
+% ---------- Paleta en escala de grises (impresión B/N) ----------
+\definecolor{g05}{gray}{0.96}
+\definecolor{g10}{gray}{0.91}
+\definecolor{g20}{gray}{0.82}
+\definecolor{g40}{gray}{0.60}
+\definecolor{g60}{gray}{0.40}
+\definecolor{g80}{gray}{0.22}
+
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2.5em} % evita desbordes por \texttt largos
+\setlength{\parskip}{3pt plus 1pt}
+\linespread{1.06}
+\setlist{itemsep=1pt,topsep=2pt,parsep=0pt,leftmargin=1.3em}
+\setlist[itemize,1]{label=\textbullet}
+\setlist[itemize,2]{label=--}
+\renewcommand{\arraystretch}{1.18}
+\captionsetup{font={small,sf},labelfont=bf,skip=4pt}
+
+% ---------- Títulos ----------
+% Los capítulos no fuerzan página nueva (ahorra papel)
+\titleclass{\chapter}{straight}
+\titleformat{\chapter}[hang]
+  {\sffamily\bfseries\LARGE\raggedright}
+  {\colorbox{black}{\color{white}\,\thechapter\,}}{0.5em}{}[\vspace{-2pt}{\color{black}\titlerule[1pt]}]
+\titlespacing*{\chapter}{0pt}{14pt plus 4pt}{8pt}
+\titleformat{\section}{\sffamily\large\bfseries}{\thesection}{0.5em}{}
+\titleformat{\subsection}{\sffamily\normalsize\bfseries}{\thesubsection}{0.5em}{}
+\titleformat{\subsubsection}{\sffamily\small\bfseries}{}{0em}{}
+\titlespacing*{\section}{0pt}{9pt plus 2pt}{3pt}
+\titlespacing*{\subsection}{0pt}{7pt plus 2pt}{2pt}
+\titlespacing*{\subsubsection}{0pt}{5pt plus 2pt}{1pt}
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{1}
+
+% ---------- Encabezados ----------
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\chaptermark}[1]{\markboth{\thechapter.\ #1}{}}
+\renewcommand{\sectionmark}[1]{\markright{\thesection\ #1}}
+\fancyhead[LE]{\sffamily\small\leftmark}
+\fancyhead[RO]{\sffamily\small\rightmark}
+\fancyfoot[LE,RO]{\sffamily\small\thepage}
+\fancyfoot[RE,LO]{\sffamily\scriptsize\color{g60}\MateriaCorta{} · Guía para el final}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[LE,RO]{\sffamily\small\thepage}\renewcommand{\headrulewidth}{0pt}}
+
+% ---------- Citas a las fuentes ----------
+% Libro de la cátedra: Bertone y Thomas, Introducción a las Bases de Datos.
+\newcommand{\lib}[1]{{\sffamily\footnotesize[\textbf{L}\,#1]}}
+% Teorías de la cátedra: archivo y diapositiva.
+\newcommand{\teo}[2]{{\sffamily\footnotesize[\textbf{T}\,#1\,·\,d.\,#2]}}
+% Finales (solo como guía).
+\newcommand{\fin}[1]{{\sffamily\footnotesize[\textbf{F}\,#1]}}
+
+% ---------- Cajas ----------
+\tcbset{enhanced,breakable,boxrule=0.6pt,arc=1.5mm,left=1.8mm,right=1.8mm,
+        top=1.4mm,bottom=1.4mm,fonttitle=\sffamily\bfseries\small,
+        before skip=4pt,after skip=4pt}
+\newtcolorbox{defi}[1][]{colback=white,colframe=black,top=3.2mm,
+  title={#1},coltitle=black,colbacktitle=g10,
+  attach boxed title to top left={xshift=3mm,yshift=-2.2mm},
+  boxed title style={boxrule=0.6pt,arc=1mm,colframe=black}}
+\newtcolorbox{clave}[1][Idea clave]{colback=g05,colframe=black,boxrule=1pt,
+  title={\large$\blacktriangleright$\ #1},coltitle=black,colbacktitle=g05,
+  titlerule=0pt,toptitle=0.6mm,bottomtitle=0mm}
+\newtcolorbox{trampa}[1][Trampa de examen]{colback=g10,colframe=black,boxrule=1.4pt,
+  sharp corners,borderline west={3.5pt}{0pt}{black},
+  title={\large\textbf{!}\ \ #1},coltitle=black,colbacktitle=g10,titlerule=0pt,
+  toptitle=0.6mm,bottomtitle=0mm}
+\newtcolorbox{ejemplo}[1][Ejemplo]{colback=white,colframe=g40,boxrule=0.6pt,
+  borderline={0.6pt}{0pt}{g40,dashed},
+  title={#1},coltitle=black,colbacktitle=white,titlerule=0pt,
+  attach boxed title to top left={xshift=3mm,yshift=-2.2mm},
+  boxed title style={boxrule=0pt,colback=white}}
+\newtcolorbox{nota}[1][Ojo]{colback=white,colframe=g40,boxrule=0.5pt,
+  title={#1},coltitle=black,colbacktitle=g20,fonttitle=\sffamily\bfseries\footnotesize}
+
+% Pregunta de final resuelta
+\newcounter{preg}
+\newenvironment{pregunta}[1]{%
+  \stepcounter{preg}%
+  \begin{tcolorbox}[colback=white,colframe=black,boxrule=0.5pt,sharp corners,
+     title={\thepreg.\ #1},coltitle=black,colbacktitle=g10,titlerule=0.5pt,
+     fonttitle=\sffamily\bfseries\small,left=2mm,right=2mm]\small}%
+  {\end{tcolorbox}}
+\newcommand{\resp}[1]{\par\smallskip\noindent{\sffamily\bfseries Respuesta:\ }\fbox{\sffamily\bfseries #1}\ \ }
+\newcommand{\dudosa}{{\sffamily\bfseries\footnotesize\ [DISCUTIBLE]}}
+\newcommand{\ok}{\checkmark}
+\newcommand{\no}{$\times$}
+
+% ---------- Utilidades de texto ----------
+\newcommand{\kw}[1]{\texttt{\textbf{#1}}}
+\newcommand{\tabla}[1]{\textsc{#1}}
+\newcommand{\pk}[1]{\underline{#1}}
+\newcommand{\fk}[1]{\textit{#1}}
+\newcommand{\df}{\ensuremath{\rightarrow}}
+\newcommand{\dm}{\ensuremath{\twoheadrightarrow}}
+\newcommand{\sel}{\ensuremath{\sigma}}
+\newcommand{\proy}{\ensuremath{\pi}}
+\newcommand{\ren}{\ensuremath{\rho}}
+\newcommand{\nat}{\ensuremath{\,|\!\times\!|\,}}
+\newcommand{\PUEDE}{\textbf{\textsc{puede}}}
+\newcommand{\DEBE}{\textbf{\textsc{debe}}}
+
+% ---------- Estilos TikZ: notación ER del libro / CASER ----------
+\tikzset{
+  >={Stealth[length=2.2mm]},
+  every picture/.style={line width=0.6pt,font=\sffamily\small},
+  entidad/.style={draw,thick,fill=white,minimum width=2.1cm,minimum height=7.5mm,
+                  inner sep=2pt,align=center},
+  relacion/.style={draw,thick,fill=white,diamond,aspect=2.2,inner sep=1.2pt,
+                  minimum width=2.1cm,align=center,font=\sffamily\footnotesize},
+  atr/.style={circle,draw,fill=white,inner sep=0pt,minimum size=1.9mm},
+  idf/.style={circle,draw,fill=black,inner sep=0pt,minimum size=1.9mm},
+  comp/.style={ellipse,draw,fill=white,inner sep=1pt,font=\sffamily\footnotesize},
+  card/.style={font=\sffamily\scriptsize,inner sep=1pt,fill=white},
+  lbl/.style={font=\sffamily\footnotesize,inner sep=1pt},
+  tabla/.style={draw,thick,fill=white,align=left,font=\ttfamily\footnotesize,
+                inner sep=3pt},
+  caja/.style={draw,thick,rounded corners=1.5mm,fill=white,align=center,
+               inner sep=4pt,font=\sffamily\small},
+  cajag/.style={caja,fill=g10},
+  flecha/.style={->,thick},
+}
+% \atrib[estilo]{origen}{desplazamiento}{texto}{posición de etiqueta}
+\newcommand{\atrib}[5][atr]{\draw (#2) -- ++(#3) node[#1,label={[lbl]#5:#4}]{};}
+
+% Achica un diagrama solo si es más ancho que la línea
+\usepackage{graphicx}
+\newcommand{\encaja}[1]{\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{#1}}
+
+% Índice: más espacio para números de capítulo de dos cifras
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd{\l@chapter}{\setlength\@tempdima{1.5em}}{\setlength\@tempdima{2.1em}}{}{}
+\renewcommand*\l@section{\@dottedtocline{1}{1.2em}{2.5em}}
+\renewcommand*\l@subsection{\@dottedtocline{2}{3.7em}{3.0em}}
+\makeatother
+
+% Celda gris en tablas
+\newcommand{\gcell}{\cellcolor{g10}}
+\usepackage{colortbl}
+\arrayrulecolor{black}
+\hypersetup{pdftitle={Guía para el final de \MateriaLarga},pdfsubject={\MateriaLarga}}

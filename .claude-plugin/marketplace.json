@@ -1,0 +1,14 @@
+{
+  "name": "final-boss-skill",
+  "owner": {
+    "name": "fededobal"
+  },
+  "description": "Skills de Claude Code para preparar finales universitarios.",
+  "plugins": [
+    {
+      "name": "final-boss",
+      "source": "./",
+      "description": "Guías de estudio en PDF para finales universitarios, con los finales resueltos y revisadas contra las fuentes."
+    }
+  ]
+}

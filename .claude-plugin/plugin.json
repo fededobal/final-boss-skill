@@ -1,0 +1,8 @@
+{
+  "name": "final-boss",
+  "description": "Guías de estudio en PDF para finales universitarios: a partir de teorías, libros y finales anteriores arma una guía en LaTeX para imprimir anillada, con todos los finales resueltos, y la revisa contra las fuentes.",
+  "version": "1.0.0",
+  "author": { "name": "fededobal" },
+  "repository": "https://github.com/fededobal/final-boss-skill",
+  "keywords": ["estudio", "finales", "latex", "pdf", "universidad"]
+}

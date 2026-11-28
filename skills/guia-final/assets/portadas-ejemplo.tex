@@ -1,0 +1,248 @@
+% =====================================================================
+%  EJEMPLO REAL de portadas (anillado DBD + OO2). Copiar y adaptar:
+%  se reemplazan título, decoración, antes/después, tarjetas, cita y pie;
+%  las macros \encabezado, \tarjeta, \cita, \pie, \clase y \umlbox no se tocan.
+%  Cada portada es una página; la última página (en blanco) sirve de dorso/relleno.
+%  Página 1: portada general · 2: portada DBD · 3: portada OO2 · 4: blanca
+%  Medidas en mm desde la esquina superior izquierda (y hacia abajo).
+% =====================================================================
+\documentclass[10pt,a4paper]{article}
+\usepackage[a4paper,margin=0mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Charter}
+\setsansfont{Avenir Next}
+\newfontfamily\titulo{Avenir Next}[UprightFont=* Bold]
+\newfontfamily\liviana{Avenir Next}[UprightFont=* Regular]
+\setmonofont{Menlo}[Scale=0.8]
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage{amssymb}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+
+\definecolor{gtexto}{gray}{0.45}
+\definecolor{glinea}{gray}{0.62}
+\definecolor{gdeco}{gray}{0.70}
+\definecolor{gcaja}{gray}{0.96}
+\definecolor{gnum}{gray}{0.65}
+\definecolor{gbarra}{gray}{0.35}
+
+\tikzset{
+  lienzo/.style={remember picture,overlay},
+  uml/.style={draw,line width=0.45pt,fill=white,inner sep=0pt,anchor=north west},
+  deco/.style={draw=gdeco,line width=0.5pt},
+}
+
+% Encabezado común: etiqueta, título, raya corta, subtítulo y fecha
+\newcommand{\encabezado}[3]{%
+  \node[anchor=north west,text=gtexto,font=\sffamily\bfseries\small] at (26.7,18.5) {UNLP · FACULTAD DE INFORMÁTICA};
+  \node[anchor=north west,align=left,font=\titulo\fontsize{40}{43}\selectfont] at (25.8,26) {#1};
+  \draw[line width=1.6pt] (26.7,65.5) -- (59,65.5);
+  \node[anchor=north west,align=left,font=\liviana\fontsize{16.5}{21}\selectfont,text=black!85] at (26.3,69.5) {#2};
+  \node[anchor=north west,text=gtexto,font=\sffamily\small] at (26.7,93) {#3};
+  \draw[glinea,line width=0.5pt] (26.7,106.6) -- (191,106.6);
+}
+% Etiqueta gris de una sección (ANTES / DESPUÉS)
+\newcommand{\etiqueta}[3]{\node[anchor=north west,text=gtexto,font=\sffamily\bfseries\scriptsize] at (#1,#2) {#3};}
+% Tarjeta de tema: x izquierda, número, título, descripción, ícono (dibujo con origen en la esquina sup. der.)
+\newcommand{\tarjeta}[5]{%
+  \begin{scope}[shift={(#1,183)}]
+    \draw[line width=0.6pt] (0,0) rectangle (37.7,33.5);
+    \fill[gbarra] (0,0) rectangle (37.7,0.9);
+    \node[anchor=north west,text=gnum,font=\titulo\fontsize{17}{17}\selectfont] at (2.6,4.4) {#2};
+    \node[anchor=north west,align=left,font=\sffamily\bfseries\small] at (2.6,13.2) {#3};
+    \node[anchor=north west,align=left,text=gtexto,font=\sffamily\fontsize{5.8}{7}\selectfont] at (2.6,22.3) {#4};
+    \begin{scope}[shift={(37.7,0)}] #5 \end{scope}
+  \end{scope}}
+% Cita y pie
+\newcommand{\cita}[2]{%
+  \node[anchor=north west,align=left,font=\itshape\fontsize{12.5}{15}\selectfont,text width=118mm] at (26.3,229.5) {#1};
+  \node[anchor=north west,text=gtexto,font=\sffamily\small] at (26.7,248) {#2};}
+\newcommand{\pie}[1]{%
+  \draw[glinea,line width=0.5pt] (26.7,268) -- (191,268);
+  \node[anchor=north west,align=left,text=gtexto,font=\sffamily\fontsize{7.2}{9}\selectfont,text width=164mm] at (26.7,276.5) {#1};}
+% Clase UML vacía (decoración): x, y, ancho, alto
+\newcommand{\clase}[4]{\draw[deco,fill=white] (#1,#2) rectangle ++(#3,#4);
+  \draw[deco] (#1,#2+#4/3) -- ++(#3,0); \draw[deco] (#1,#2+2*#4/3) -- ++(#3,0);}
+% Clase UML con texto: x, y (esquina sup. izq.), ancho, título, atributo, método
+\newcommand{\umlbox}[6]{%
+  \draw[line width=0.45pt,fill=white] (#1,#2) rectangle ++(#3,11);
+  \draw[line width=0.45pt] (#1,#2+4) -- ++(#3,0) (#1,#2+7.5) -- ++(#3,0);
+  \node[anchor=west,inner sep=0.8mm,font=\sffamily\fontsize{6.3}{7}\selectfont] at (#1,#2+2) {#4};
+  \node[anchor=west,inner sep=0.8mm,font=\sffamily\fontsize{6}{7}\selectfont] at (#1,#2+5.75) {#5};
+  \node[anchor=west,inner sep=0.8mm,font=\sffamily\fontsize{6}{7}\selectfont] at (#1,#2+9.25) {#6};}
+
+\begin{document}
+% =====================================================================
+% 1. PORTADA GENERAL
+% =====================================================================
+\begin{tikzpicture}[lienzo]
+\begin{scope}[shift={(current page.north west)},x=1mm,y=-1mm]
+  \encabezado{Guías para\\los finales}{Diseño de Bases de Datos\\Orientación a Objetos 2}{Diciembre 2026}
+  % Decoración: UML arriba, ER abajo
+  \clase{150}{14}{26}{13}
+  \draw[deco] (163,27) -- (163,31); \draw[deco,fill=white] (161,34) -- (163,31) -- (165,34) -- cycle;
+  \draw[deco] (163,34) -- (163,37) -- (140,37) -- (140,41); \draw[deco] (163,37) -- (186,37) -- (186,41);
+  \clase{128}{41}{24}{12} \clase{174}{41}{24}{12}
+  \draw[deco] (128,72) rectangle ++(22,8);
+  \draw[deco] (162,76) -- ++(7,-4) -- ++(7,4) -- ++(-7,4) -- cycle;
+  \draw[deco] (188,72) rectangle ++(14,8);
+  \draw[deco] (150,76) -- (162,76); \draw[deco] (176,76) -- (188,76);
+  \draw[deco] (139,72) -- (139,66); \draw[deco,fill=white] (139,65) circle (1);
+  \draw[deco] (195,72) -- (195,66); \fill[gdeco] (195,65) circle (1);
+  \draw[deco] (139,80) -- (139,86); \draw[deco,fill=white] (139,87) circle (1);
+  % Las dos partes
+  \foreach \y/\n/\t/\d/\s in {
+     118/1/Diseño de Bases de Datos/{Modelado conceptual, lógico y físico · álgebra relacional · SQL ·\\normalización y transacciones (lo mínimo) · finales 2017–2025 resueltos}/{Libro de la cátedra (Bertone y Thomas), teorías 2026 y finales},
+     178/2/Orientación a Objetos 2/{Refactoring y code smells · patrones de diseño · frameworks ·\\testing, TDD y test doubles · finales y promociones resueltos}/{Teorías 2025–2026, GoF, Fowler, Kerievsky, Meszaros y finales}} {
+    \draw[line width=0.6pt] (26.7,\y) rectangle (191,\y+48);
+    \fill[gbarra] (26.7,\y) rectangle (191,\y+1.1);
+    \node[anchor=north west,text=gnum,font=\titulo\fontsize{40}{40}\selectfont] at (31,\y+7) {0\n};
+    \node[anchor=north west,text=gtexto,font=\sffamily\bfseries\scriptsize] at (62,\y+8) {PARTE \n};
+    \node[anchor=north west,font=\titulo\fontsize{19}{22}\selectfont] at (61.5,\y+12.5) {\t};
+    \node[anchor=north west,align=left,font=\sffamily\fontsize{8.5}{11.5}\selectfont] at (62,\y+24) {\d};
+    \node[anchor=north west,text=gtexto,font=\sffamily\fontsize{7}{9}\selectfont] at (62,\y+38) {\s};
+  }
+  \pie{Cada parte tiene su propia portada, índice y numeración de páginas. Las portadas quedan siempre del lado
+  derecho del anillado.}
+\end{scope}
+\end{tikzpicture}
+\newpage
+
+% =====================================================================
+% 2. PORTADA DBD
+% =====================================================================
+\begin{tikzpicture}[lienzo]
+\begin{scope}[shift={(current page.north west)},x=1mm,y=-1mm]
+  \encabezado{Diseño de\\Bases de Datos}{Guía de estudio\\para el examen final}{Diciembre 2026}
+  % Decoración: diagrama ER con jerarquía
+  \draw[deco,fill=white] (162,14) rectangle ++(24,12);                   % personas
+  \draw[deco] (174,36) -- (174,29.6);
+  \draw[deco,-{Stealth[length=2.6mm,open,fill=white]}] (174,36) -- (174,26.6);
+  \draw[deco] (174,36) -- (152,36) -- (152,46); \draw[deco] (174,36) -- (196,36) -- (196,46);
+  \draw[deco,fill=white] (141,46) rectangle ++(22,12);                   % alumnos
+  \draw[deco,fill=white] (185,46) rectangle ++(22,12);                   % docentes
+  \draw[deco] (152,58) -- (152,66);
+  \draw[deco,fill=white] (143,71) -- ++(9,-5) -- ++(9,5) -- ++(-9,5) -- cycle; % cursa
+  \draw[deco] (152,76) -- (152,82);
+  \draw[deco,fill=white] (141,82) rectangle ++(22,11);                   % materias
+  \foreach \x in {167,174,181} { \draw[deco] (\x,14) -- (\x,9); \draw[deco,fill=white] (\x,8) circle (1); }
+  \fill[gdeco] (167,8) circle (1);
+  \draw[deco] (163,87.5) -- (169,87.5); \fill[gdeco] (170,87.5) circle (1);
+  \draw[deco] (196,58) -- (196,64); \draw[deco,fill=white] (196,65) circle (1);
+  % Antes / después
+  \etiqueta{26.7}{118.5}{ANTES: MODELO CONCEPTUAL}
+  \etiqueta{128}{118.5}{DESPUÉS: MODELO FÍSICO}
+  \begin{scope}[font=\sffamily\fontsize{6.6}{8}\selectfont]
+    \draw[line width=0.45pt,fill=white] (27,138) rectangle ++(18,7); \node at (36,141.5) {Alumnos};
+    \draw[line width=0.45pt,fill=white] (52,141.5) -- ++(8,-4.2) -- ++(8,4.2) -- ++(-8,4.2) -- cycle; \node at (60,141.5) {cursa};
+    \draw[line width=0.45pt,fill=white] (75,138) rectangle ++(18,7); \node at (84,141.5) {Materias};
+    \draw[line width=0.45pt] (45,141.5) -- (52,141.5); \draw[line width=0.45pt] (68,141.5) -- (75,141.5);
+    \node[font=\sffamily\fontsize{5.5}{6}\selectfont] at (48.5,139.3) {(1,n)};
+    \node[font=\sffamily\fontsize{5.5}{6}\selectfont] at (71.5,139.3) {(0,n)};
+    \draw[line width=0.45pt] (33,138) -- (33,132); \fill (33,131.2) circle (0.8); \node[anchor=south] at (33,131.8) {dni};
+    \draw[line width=0.45pt] (39,145) -- (39,150); \draw[line width=0.45pt,fill=white] (39,150.8) circle (0.8);
+    \node[anchor=north] at (39,151.6) {0..N teléfono};
+    \draw[line width=0.45pt] (60,145.7) -- (60,150); \draw[line width=0.45pt,fill=white] (60,150.8) circle (0.8);
+    \node[anchor=north] at (60,151.6) {nota};
+    \draw[line width=0.45pt] (84,138) -- (84,132); \fill (84,131.2) circle (0.8); \node[anchor=south] at (84,131.8) {nombre};
+  \end{scope}
+  \node[align=center,text=gtexto,font=\sffamily\scriptsize] at (108.5,133.5) {Conceptual $\to$\\lógico $\to$ físico};
+  \draw[line width=2.2pt,gbarra,-{Triangle[length=4mm,width=5mm]}] (97,145) -- (120,145);
+  \begin{scope}[font=\ttfamily\fontsize{6.4}{8.6}\selectfont]
+    \node[draw,line width=0.45pt,fill=gcaja,anchor=north west,align=left,inner sep=2.2mm] at (128,125.5) {%
+      ALUMNOS  = (\underline{idAlumno}, dni, nombre)\\
+      TELEFONOS = (\underline{idTel}, numero, \textit{idAlumno})\\
+      MATERIAS = (\underline{idMateria}, nombre)\\
+      CURSA    = (\underline{idCursa}, \textit{idAlumno},\\
+      \hspace*{17.5mm}\textit{idMateria}, nota)};
+  \end{scope}
+  \node[anchor=north west,text=gtexto,font=\sffamily\fontsize{6}{7.5}\selectfont,align=left] at (128,155) {el polivalente pasa a entidad (1FN) · la relación N:N, a tabla};
+  % Tarjetas
+  \tarjeta{26.7}{01}{Modelado}{conceptual, lógico, físico;\\jerarquías, claves, IR}{%
+     \draw[line width=0.5pt] (-15,4) rectangle ++(6,4); \draw[line width=0.5pt] (-9,6) -- (-7.5,6);
+     \draw[line width=0.5pt] (-7.5,6) -- ++(2.5,-1.6) -- ++(2.5,1.6) -- ++(-2.5,1.6) -- cycle;}
+  \tarjeta{68.7}{02}{Álgebra relacional}{$\sigma$, $\pi$, $\times$, $\cup$, $-$,\\producto natural, división}{%
+     \node[font=\fontsize{15}{15}\selectfont] at (-6.5,7) {$\sigma$};}
+  \tarjeta{111}{03}{SQL}{joins, agregación,\\GROUP BY, subconsultas}{%
+     \draw[line width=0.5pt] (-14,3.5) rectangle ++(10,7);
+     \fill[gnum] (-14,3.5) rectangle ++(10,2.1);
+     \draw[line width=0.4pt] (-14,7.6) -- ++(10,0) (-10.7,3.5) -- ++(0,7) (-7.3,3.5) -- ++(0,7);}
+  \tarjeta{153.3}{04}{Normalización\\y transacciones}{lo mínimo y las\\preguntas regalo}{%
+     \draw[line width=0.5pt] (-13,7) rectangle ++(8,6);
+     \draw[line width=0.5pt] (-11.5,7) -- ++(0,-2) arc (180:0:2.5) -- ++(0,2);}
+  \cita{“Una colección o conjunto de datos interrelacionados con un propósito específico vinculado a la
+  resolución de un problema del mundo real.”}{— R. Bertone y P. Thomas, definición de base de datos}
+  \pie{Basada en el libro de la cátedra (Bertone y Thomas, \emph{Introducción a las Bases de Datos}), las teorías 2026
+  de la cátedra\\y 17 finales tomados entre 2017 y 2025, resueltos y justificados.}
+\end{scope}
+\end{tikzpicture}
+\newpage
+
+% =====================================================================
+% 3. PORTADA OO2
+% =====================================================================
+\begin{tikzpicture}[lienzo]
+\begin{scope}[shift={(current page.north west)},x=1mm,y=-1mm]
+  \encabezado{Orientación\\a Objetos 2}{Guía de estudio\\para el examen final}{Diciembre 2026}
+  % Decoración: jerarquía UML (como la original)
+  \clase{148}{14}{26}{15}
+  \draw[deco] (174,20) -- (194,20) -- (194,49);
+  \draw[deco,fill=white] (174,20) -- ++(2.5,-1.4) -- ++(2.5,1.4) -- ++(-2.5,1.4) -- cycle;
+  \draw[deco,fill=white] (159,32) -- (161,29) -- (163,32) -- cycle;
+  \draw[deco] (161,32) -- (161,40) -- (131,40) -- (131,49); \draw[deco] (161,40) -- (161,49);
+  \draw[deco] (161,40) -- (194,40);
+  \clase{120}{49}{22}{13} \clase{150}{49}{22}{13} \clase{182}{49}{22}{13}
+  \draw[deco,fill=white] (160,65) -- (162,62) -- (164,65) -- cycle;
+  \draw[deco] (162,65) -- (162,71) -- (147,71) -- (147,80); \draw[deco] (162,71) -- (174,71) -- (174,80);
+  \clase{138}{80}{18}{11} \clase{164}{80}{18}{11}
+  % Antes / después
+  \etiqueta{26.7}{118.5}{ANTES: SWITCH STATEMENTS}
+  \etiqueta{128}{118.5}{DESPUÉS: STRATEGY}
+  \node[draw=glinea,line width=0.45pt,fill=gcaja,anchor=north west,align=left,inner sep=2.2mm,
+        font=\ttfamily\fontsize{6.6}{8.6}\selectfont] at (26.7,126.5) {%
+    if (tipo == "ZIP") \{\\
+    \ \ comprimirZip(archivos);\\
+    \} else if (tipo == "RAR") \{\\
+    \ \ comprimirRar(archivos);\\
+    \} else if (tipo == "7Z") \{\\
+    \ \ comprimir7z(archivos);\\
+    \} {\color{gtexto}// y sigue creciendo…}};
+  \node[align=center,text=gtexto,font=\sffamily\scriptsize] at (108.5,134.5) {Replace Conditional\\Logic with Strategy};
+  \draw[line width=2.2pt,gbarra,-{Triangle[length=4mm,width=5mm]}] (97,145) -- (120,145);
+  \umlbox{128}{128}{23}{\textbf{Compresor}}{– estrategia}{+ comprimir(a)}
+  \umlbox{162}{131}{24}{\textbf{\textit{Formato}}}{}{\textit{+ comprimir(a)}}
+  \draw[line width=0.45pt,-{Stealth[length=1.8mm]}] (151,134) -- (162,134);
+  \draw[line width=0.45pt,fill=white] (151,134) -- ++(1.4,-0.8) -- ++(1.4,0.8) -- ++(-1.4,0.8) -- cycle;
+  \draw[line width=0.45pt,fill=white] (173,145) -- (174,142) -- (175,145) -- cycle;
+  \draw[line width=0.45pt] (174,145) -- (174,149) -- (152,149) -- (152,153);
+  \draw[line width=0.45pt] (174,149) -- (174,153); \draw[line width=0.45pt] (174,149) -- (196,149) -- (196,153);
+  \umlbox{145}{153}{14}{\textbf{Zip}}{}{}
+  \umlbox{167}{153}{14}{\textbf{Rar}}{}{}
+  \umlbox{189}{153}{15}{\textbf{SevenZ}}{}{}
+  % Tarjetas
+  \tarjeta{26.7}{01}{Refactoring}{code smells, mecánicas,\\refactoring to patterns}{%
+     \draw[line width=0.5pt,-{Stealth[length=1.6mm]}] (-5,7) arc (0:300:3.2);}
+  \tarjeta{68.7}{02}{Patrones}{Strategy, State, TM,\\Composite, Decorator…}{%
+     \draw[line width=0.45pt] (-12,4) rectangle ++(6,3) (-15,10) rectangle ++(5,3) (-8.5,10) rectangle ++(5,3);
+     \draw[line width=0.45pt] (-9,7) -- (-9,8.5) -- (-12.5,8.5) -- (-12.5,10) (-9,8.5) -- (-6,8.5) -- (-6,10);}
+  \tarjeta{111}{03}{Frameworks}{hotspots, IoC,\\caja blanca y negra}{%
+     \draw[line width=0.45pt,fill=gdeco] (-14,4) rectangle ++(9,4);
+     \draw[line width=0.45pt,-{Stealth[length=1.4mm]}] (-9.5,8) -- (-9.5,11);
+     \draw[line width=0.45pt] (-12,11) rectangle ++(5,3.5);}
+  \tarjeta{153.3}{04}{Testing}{TDD y\\test doubles}{%
+     \draw[line width=0.45pt] (-10,4) rectangle ++(5,3.5);
+     \draw[line width=0.45pt,-{Stealth[length=1.4mm]}] (-7.5,7.5) -- (-7.5,10);
+     \draw[line width=0.45pt,dashed] (-10,10) rectangle ++(5,3.5);}
+  \cita{“Patterns are where you want to be; refactorings are ways to get there from somewhere else.”}{— Martin Fowler}
+  \pie{Basada en las teorías 2025–2026 de la cátedra, la bibliografía obligatoria (GoF, Fowler, Kerievsky, Meszaros),\\y 12 finales resueltos y justificados, y 9 exámenes de promoción de la cátedra.}
+\end{scope}
+\end{tikzpicture}
+\newpage
+
+% =====================================================================
+% 4. PÁGINA EN BLANCO (dorsos)
+% =====================================================================
+\null
+\end{document}
